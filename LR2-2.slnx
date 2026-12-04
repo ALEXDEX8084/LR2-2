@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="LR2-2.csproj" Id="9e9ce360-26dc-464e-8aaa-e6aeab24008e" />
+  <Project Path="../Customers/Customers.csproj" Id="24959d79-b365-4ff5-9703-fe673bb50ab3" />
+  <Project Path="LR2-2.csproj" Id="9e9ce360-26dc-464e-8aaa-e6aeab24008e">
+    <BuildDependency Project="../Customers/Customers.csproj" />
+  </Project>
 </Solution>

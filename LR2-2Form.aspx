@@ -13,7 +13,26 @@
     <form id="form1" runat="server">
         <div>
             <h3>Список документов</h3>
-            <asp:GridView ID="grvDocs" runat="server" AutoGenerateColumns="true" />
+            <asp:GridView ID="grvDocs" runat="server" AutoGenerateColumns="false">
+    <Columns>
+        <asp:BoundField DataField="ID" HeaderText="ID" />
+        <asp:BoundField DataField="Title" HeaderText="Заголовок" />
+        <asp:BoundField DataField="Author" HeaderText="Исполнитель" />
+        <asp:BoundField DataField="DocType" HeaderText="Тип" />
+        <asp:BoundField DataField="DaysToComplete" HeaderText="Срок, дней" />
+        <asp:BoundField DataField="Email" HeaderText="E-mail" />
+        <asp:TemplateField HeaderText="Действия">
+            <ItemTemplate>
+                <asp:HyperLink runat="server" CssClass="btn-action"
+                    NavigateUrl='<%# Eval("ID", "Pages/Details.aspx?id={0}") %>' Text="Просмотр" />
+                <asp:HyperLink runat="server" CssClass="btn-action"
+                    NavigateUrl='<%# Eval("ID", "Pages/Edit.aspx?id={0}") %>' Text="Правка" />
+                <asp:HyperLink runat="server" CssClass="btn-action"
+                    NavigateUrl='<%# Eval("ID", "Pages/Delete.aspx?id={0}") %>' Text="Удалить" />
+            </ItemTemplate>
+        </asp:TemplateField>
+    </Columns>
+</asp:GridView>
 
             <h3>Добавить документ</h3>
             <table>
@@ -65,6 +84,8 @@
 
             <asp:ValidationSummary ID="valSummary" runat="server" ForeColor="Red" />
             <asp:Button ID="btnAdd" runat="server" Text="Добавить документ" OnClick="btnAdd_Click" />
+            <asp:Button ID="But" runat="server" Text="Курс ЦБ" OnClick="But_Click" />
+            <asp:LinkButton ID = "lnkLogout" runat="server" OnClick="lnkLogout_Click" Text="Выйти" />
         </div>
     </form>
 </body>
